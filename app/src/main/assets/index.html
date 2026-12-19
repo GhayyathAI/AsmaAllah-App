@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#073d32">
+<title>أسماء الله الحسنى</title>
+<style>
+:root{--green:#073d32;--green2:#0d5948;--gold:#c5a45b;--cream:#f8f5ec;--ink:#20352e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(145deg,#073d32,#0c5948);color:#fff;padding:30px 20px 25px;text-align:center;border-radius:0 0 28px 28px}
+.logo{width:62px;height:62px;margin:auto auto 12px;border:1px solid #d7bd7d;border-radius:20px;display:grid;place-items:center;color:#e4c77e}
+h1{font-size:25px;margin:8px 0}
+header p{font-size:13px;color:#e7e4d8;line-height:1.8;margin:8px 0}
+main{max-width:760px;margin:auto;padding:18px 14px 35px}
+.search{width:100%;border:1px solid #e1d9c5;background:white;border-radius:14px;padding:15px;font-size:16px;outline:none}
+.actions{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer}
+.tab{border:1px solid #d8cba9;border-radius:20px;padding:9px 15px;background:white;color:var(--green)}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.count{font-size:12px;color:#7c806f;margin:14px 4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:#fff;border:1px solid #ece5d5;border-radius:17px;padding:16px 13px;text-align:center;box-shadow:0 3px 12px #1d39200a;position:relative}
+.number{font-size:11px;color:#a18a54}
+.name{font-size:21px;font-weight:bold;color:var(--green);margin:9px 0;line-height:1.8}
+.meaning{font-size:13px;line-height:1.9;color:#5a625a;min-height:70px}
+.fav{position:absolute;left:9px;top:8px;border:0;background:transparent;color:#ad9a70;font-size:21px}
+.fav.on{color:#b48b2e}
+.detail{display:none;position:fixed;inset:0;background:#0008;z-index:5;padding:18px;overflow:auto}
+.detailbox{max-width:550px;margin:35px auto;background:var(--cream);border-radius:22px;padding:23px;position:relative}
+.close{float:left;border:0;background:none;font-size:25px;color:var(--green)}
+.detailbox h2{color:var(--green);font-size:30px;text-align:center;margin:24px 0}
+.detailbox p{line-height:2}
+.note{font-size:12px;color:#777;line-height:1.9;border-top:1px solid #e3dac5;padding-top:13px;margin-top:20px}
+footer{text-align:center;color:#898777;font-size:12px;padding:22px;line-height:2}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">
+<svg viewBox="0 0 64 64" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.7">
+<path d="M32 5 39 19 55 21 44 33 47 49 32 42 17 49 20 33 9 21 25 19Z"/>
+<circle cx="32" cy="29" r="9"/><path d="M32 20v18M23 29h18"/>
+</svg>
+</div>
+<h1>أسماء الله الحسنى</h1>
+<p>تعرّف إلى معاني الأسماء، وتأمل في آثارها في حياتك.</p>
+</header>
+<main>
+<input id="search" class="search" placeholder="ابحث عن اسم أو معنى..." autocomplete="off">
+<div class="actions">
+<button class="tab active" id="all">جميع الأسماء</button>
+<button class="tab" id="favorites">المفضلة ★</button>
+</div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+</main>
+<div class="detail" id="detail">
+<div class="detailbox">
+<button class="close" id="close">×</button>
+<h2 id="detailName"></h2>
+<p id="detailMeaning"></p>
+<p><b>تأمل:</b> تعرّف إلى الله بهذا الاسم، واستحضر معناه في دعائك وعبادتك، واسأله من فضله ورحمته.</p>
+<div class="note">المعنى شرح موجز للتقريب، وليس نصاً قرآنياً أو حديثاً. يُرجع في مسائل الاعتقاد والتفسير إلى أهل العلم والمصادر المعتمدة.</div>
+</div>
+</div>
+<footer>محتوى التطبيق محفوظ على جهازك ويعمل دون اتصال بالإنترنت.<br>نسأل الله أن ينفع به.</footer>
+<script src="names.js"></script>
+<script>
+const grid=document.getElementById('grid'),search=document.getElementById('search');
+let onlyFav=false;
+let favs=JSON.parse(localStorage.getItem('asma-favs')||'[]');
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=names.map((x,i)=>({...{name:x[0],meaning:x[1],i}}))
+ .filter(x=>(!onlyFav||favs.includes(x.i))&&(!q||x.name.toLowerCase().includes(q)||x.meaning.toLowerCase().includes(q)));
+ document.getElementById('count').textContent='عدد النتائج: '+list.length;
+ grid.innerHTML='';
+ list.forEach(x=>{
+  const card=document.createElement('article');card.className='card';
+  const fav=document.createElement('button');fav.className='fav'+(favs.includes(x.i)?' on':'');fav.textContent='★';fav.title='إضافة للمفضلة';
+  fav.onclick=()=>{favs=favs.includes(x.i)?favs.filter(n=>n!==x.i):[...favs,x.i];localStorage.setItem('asma-favs',JSON.stringify(favs));render()};
+  const number=document.createElement('div');number.className='number';number.textContent='الاسم '+(x.i+1);
+  const name=document.createElement('div');name.className='name';name.textContent=x.name;
+  const meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=x.meaning;
+  card.append(fav,number,name,meaning);
+  card.onclick=(e)=>{if(e.target===fav)return;document.getElementById('detailName').textContent=x.name;document.getElementById('detailMeaning').textContent=x.meaning;document.getElementById('detail').style.display='block'};
+  grid.append(card);
+ });
+}
+search.addEventListener('input',render);
+document.getElementById('all').onclick=()=>{onlyFav=false;document.getElementById('all').classList.add('active');document.getElementById('favorites').classList.remove('active');render()};
+document.getElementById('favorites').onclick=()=>{onlyFav=true;document.getElementById('favorites').classList.add('active');document.getElementById('all').classList.remove('active');render()};
+document.getElementById('close').onclick=()=>document.getElementById('detail').style.display='none';
+document.getElementById('detail').onclick=e=>{if(e.target.id==='detail')e.target.style.display='none'};
+render();
+</script>
+</body>
+</html>
