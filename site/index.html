@@ -1,56 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073d32">
-<title>أسماء الله الحسنى | التطبيق</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b382f">
+<meta name="description" content="معرفة الله - أسماء الله الحسنى ومعانيها">
+<title>معرفة الله | أسماء الله الحسنى ومعانيها</title>
+<link rel="stylesheet" href="style.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f5ec;color:#20352e;font-family:Tahoma,Arial,sans-serif}
-.hero{background:linear-gradient(145deg,#073d32,#0d5948);color:white;text-align:center;padding:65px 20px 75px;border-radius:0 0 35px 35px}
-.logo{font-size:45px;color:#e4c77e}h1{font-size:34px;margin:15px 0}
-p{line-height:2}.hero p{max-width:600px;margin:12px auto;color:#e8e4d8}
-.btn{display:inline-block;background:#d7b96d;color:#183d31;text-decoration:none;font-weight:bold;padding:16px 27px;border-radius:14px;margin-top:20px}
-main{max-width:800px;margin:35px auto;padding:0 18px}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.item{background:white;border:1px solid #ece5d5;border-radius:17px;padding:20px}.item h3{color:#0d5948}
-.small{font-size:12px;color:#777;margin-top:35px;border-top:1px solid #ddd;padding-top:20px}
-footer{text-align:center;padding:25px;color:#777;font-size:12px}
+.download-panel {
+  max-width:650px;margin:25px auto 0;padding:24px 18px;
+  text-align:center;background:#fffefa;border:1px solid #e9e4d7;
+  border-radius:16px;color:#53645a;
+}
+.download-panel h2 { color:#0b382f; }
+.download-panel p { font-size:13px; }
+.download-btn {
+  display:inline-block;text-decoration:none;background:#0b382f;
+  color:white;padding:11px 25px;border-radius:11px;font-weight:bold;
+}
+.download-note { color:#879087;font-size:11px !important; }
 </style>
 </head>
-<body>
-<section class="hero">
-<div class="logo">۞</div>
-<h1>أسماء الله الحسنى</h1>
-<p>تطبيق عربي يساعدك على التعرف إلى أسماء الله الحسنى وفهم معانيها، بواجهة هادئة وأنيقة.</p>
-<a class="btn" href="https://github.com/GhayyathAI/AsmaAllah-App/releases/latest/download/AsmaAllah.apk">تحميل التطبيق الآن APK</a>
-<p>يعمل دون اتصال بالإنترنت بعد التثبيت.</p>
-</section>
-<main>
-<h2>مميزات التطبيق</h2>
-<div class="features">
-<div class="item"><h3>معاني الأسماء</h3><p>شرح عربي موجز أسفل كل اسم مباشرة.</p></div>
-<div class="item"><h3>بحث سريع</h3><p>ابحث عن الاسم أو عن كلمة من معناه.</p></div>
-<div class="item"><h3>المفضلة</h3><p>احتفظ بالأسماء التي تريد الرجوع إليها.</p></div>
-<div class="item"><h3>دون إنترنت</h3><p>المحتوى محفوظ داخل التطبيق على جهازك.</p></div>
-</div>
-<div class="small">
-<strong>تنبيه علمي:</strong>
-الأسماء الواردة هنا قائمة مشهورة متداولة، وليس المقصود الجزم بأن تعيين هذه القائمة بعينها ثابت في حديث صحيح واحد. وقد اختلف أهل العلم في تعيين الأسماء التسعة والتسعين. والشروح موجزة للتقريب، وينبغي الرجوع إلى كتب العقيدة والتفسير المعتمدة.
-<br><br>
-المشروع في إصداره الأول. قد تتطور المراجعة العلمية للمحتوى في الإصدارات القادمة.
-</div>
+<body data-mode="site">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" role="img">
+        <path d="M10 32H54M32 10V54M18 18L46 46M46 18L18 46"
+          fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" opacity=".45"/>
+        <path d="M22 32C22 25 27 20 32 20C37 20 42 25 42 32C42 39 37 44 32 44C27 44 22 39 22 32Z"
+          fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <p class="eyebrow">رحلة للتعرّف على أسماء الله الحسنى</p>
+    <h1>معرفة الله</h1>
+    <p class="subtitle">أسماء الله الحسنى ومعانيها</p>
+    <div class="gold-line"></div>
+    <p class="intro">
+      تعرّف إلى أسماء الله الحسنى، وتأمل معانيها،
+      واجعل معرفتها باباً للتدبر والدعاء.
+    </p>
+    <p class="scholar">
+      مرجع علمي: تفسير الشيخ عبد الرحمن بن ناصر السعدي رحمه الله
+    </p>
+    <p class="source-note">
+      تُعرض المعاني الموجزة للتقريب، ولا تُنسب عبارة بعينها إلى الشيخ
+      إلا عند توثيقها من مصدرها.
+    </p>
+    <button class="primary-btn" id="startBtn">ابدأ رحلة المعرفة</button>
+  </div>
+</header>
+
+<section class="download-panel">
+      <p class="eyebrow">نسخة أندرويد</p>
+      <h2>حمّل تطبيق معرفة الله</h2>
+      <p>تصفّح أسماء الله الحسنى ومعانيها، وابحث واحفظ المفضلة، واستفد من التطبيق دون الحاجة إلى اتصال بالإنترنت.</p>
+      <a class="download-btn" href="https://github.com/GhayyathAI/AsmaAllah-App/releases/latest/download/AsmaAllah.apk">تنزيل التطبيق APK</a>
+      <p class="download-note">سيتم توفير أحدث نسخة بعد اكتمال عملية البناء والنشر.</p>
+    </section>
+    <main class="container" id="content">
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow dark">تعرّف وتدبّر</p>
+      <h2>أسماء الله الحسنى</h2>
+      <p class="muted">اختر اسماً لتقرأ معناه وتتأمل دلالته.</p>
+    </div>
+    <span class="count" id="count">0 اسماً</span>
+  </section>
+
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8"/>
+      <path d="m16 16 5 5"/>
+    </svg>
+    <input id="search" type="search" placeholder="ابحث عن اسم أو معنى..." autocomplete="off">
+  </div>
+
+  <div class="filter-row">
+    <button class="filter active" id="allBtn">جميع الأسماء</button>
+    <button class="filter" id="favBtn">المفضلة</button>
+  </div>
+
+  <section class="names-grid" id="namesGrid" aria-live="polite"></section>
+  <p class="empty hidden" id="empty">لا توجد نتائج مطابقة للبحث.</p>
+
+  <section class="info-panel">
+    <h2>عن هذا التطبيق</h2>
+    <p>
+      يهدف تطبيق معرفة الله إلى تقريب معاني أسماء الله الحسنى
+      وتيسير قراءتها والبحث فيها وحفظ الأسماء المفضلة.
+    </p>
+    <p>
+      قائمة الأسماء المعروضة قائمة مشهورة متداولة، وقد وقع خلاف
+      بين أهل العلم في تعيين الأسماء التسعة والتسعين وحصرها.
+    </p>
+    <p>
+      المرجع الذي نعتني به هو تفسير الشيخ عبد الرحمن بن ناصر
+      السعدي رحمه الله، مع الحرص على توثيق النقول وعدم نسبة
+      ما لم يثبت إليه.
+    </p>
+  </section>
+
+  <footer>
+    <div class="footer-line"></div>
+    <p class="footer-brand">معرفة الله</p>
+    <p>أسماء الله الحسنى ومعانيها</p>
+    <p class="credit">تنسيق: محمد عبد الرحمن غياث</p>
+    <p class="copyright">نسأل الله أن ينفع بهذا العمل ويتقبله.</p>
+  </footer>
 </main>
-<footer>© أسماء الله الحسنى</footer>
 
-<!-- DEVELOPER CONTACT -->
-<section id="developer-contact" dir="rtl" style="margin:28px auto;padding:20px;max-width:650px;text-align:center;border:1px solid #d8c9a2;border-radius:18px;background:#fbf8ef;color:#174c3c">
-  <div style="font-size:25px;margin-bottom:8px">✉️</div>
-  <h2 style="margin:5px 0 10px;font-size:21px">تواصل مع المطوّر</h2>
-  <p style="margin:8px 0 16px;line-height:1.8">للاستفسارات والملاحظات والاقتراحات، يسعدنا تواصلك معنا عبر واتساب.</p>
-  <a href="https://wa.me/967778480055" style="display:inline-block;background:#168653;color:white;text-decoration:none;padding:13px 25px;border-radius:12px;font-weight:bold">
-    تواصل معنا عبر واتساب
-  </a>
-</section>
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true"
+     aria-labelledby="detailName">
+  <div class="modal-card">
+    <button class="close-btn" id="closeModal" aria-label="إغلاق">إغلاق</button>
+    <p class="eyebrow dark">من أسماء الله الحسنى</p>
+    <h2 id="detailName"></h2>
+    <div class="gold-line"></div>
+    <p class="meaning" id="detailMeaning"></p>
+    <p class="modal-source">
+      معنى موجز للتقريب، وليس نقلاً حرفياً إلا إذا ذُكر مصدر موثق.
+    </p>
+    <button class="secondary-btn" id="modalFav">إضافة إلى المفضلة</button>
+  </div>
+</div>
 
+<script src="names.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
